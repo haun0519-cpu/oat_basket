@@ -85,7 +85,7 @@ input,textarea{font-family:inherit}
 
 /* ── 표지 ─────────────────────────── */
 .hero{
-  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
   background:radial-gradient(130% 62% at 50% 0%,#FFFDFA 0%,#FCF9F4 46%,#F6EFE4 100%);
   overflow:hidden;
 }
@@ -388,7 +388,7 @@ input,textarea{font-family:inherit}
 
 @media (min-width:431px){
   .screen{margin:24px auto;border-radius:3px;overflow:hidden}
-  .hero{min-height:calc(100svh - 48px)}
+  .hero{min-height:calc(100vh - 48px);min-height:calc(100svh - 48px)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
