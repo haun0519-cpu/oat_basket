@@ -149,15 +149,11 @@ input,textarea{font-family:inherit}
 .greet p.soft{font-size:13px;color:var(--ink-2);line-height:2.1}
 .parents{margin-top:40px;text-align:center}
 .parents .row{
-  display:flex;align-items:center;justify-content:center;gap:8px;
+  display:block;text-align:center;
   font-size:12.5px;letter-spacing:.04em;color:var(--ink-2);padding:5px 0;
 }
 .parents .row b{font-weight:400;color:var(--ink)}
 .parents .row strong{font-weight:500;font-size:13.5px;color:var(--rose-deep);letter-spacing:.1em;margin-left:2px}
-.parents .row .side{
-  font-family:var(--eng);font-size:9.5px;letter-spacing:.28em;color:var(--ink-3);
-  text-transform:uppercase;width:34px;text-align:right;flex:0 0 auto;
-}
 .contacts{display:grid;gap:9px;margin-top:30px}
 .cc{background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:15px 16px 12px}
 .cc-t{font-size:10px;letter-spacing:.26em;color:var(--rose-deep);margin:0 0 8px;text-transform:uppercase;font-family:var(--eng);font-weight:500}
@@ -233,10 +229,10 @@ input,textarea{font-family:inherit}
 /* ── 모달 ─────────────────────────── */
 .modal{
   position:fixed;inset:0;z-index:150;display:grid;place-items:center;
-  background:rgba(38,32,27,.94);opacity:0;pointer-events:none;transition:opacity .3s;
+  background:rgba(38,32,27,.94);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility .3s;
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
 }
-.modal.open{opacity:1;pointer-events:auto}
+.modal.open{opacity:1;pointer-events:auto;visibility:visible}
 .modal img{
   max-width:min(92vw,420px);max-height:78vh;width:auto;height:auto;border-radius:4px;
   box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .3s;
@@ -440,8 +436,8 @@ input,textarea{font-family:inherit}
     </div>
 
     <div class="parents reveal">
-      <div class="row"><span class="side">Groom</span><p style="margin:0"><b>김정호</b> · <b>박순애</b>의 아들 <strong>서준</strong></p></div>
-      <div class="row"><span class="side">Bride</span><p style="margin:0"><b>이명수</b> · <b>최은정</b>의 딸 <strong>하윤</strong></p></div>
+      <p class="row"><b>김정호</b> · <b>박순애</b>의 아들 <strong>서준</strong></p>
+      <p class="row"><b>이명수</b> · <b>최은정</b>의 딸 <strong>하윤</strong></p>
     </div>
 
     <div class="contacts reveal">
@@ -661,7 +657,7 @@ input,textarea{font-family:inherit}
 </div>
 
 <!-- 갤러리 모달 -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="갤러리 확대">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="갤러리 확대" aria-hidden="true">
   <button class="modal-close" id="modal-close" aria-label="닫기">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
@@ -767,7 +763,7 @@ const $ = id => document.getElementById(id);
     const mm = Math.floor(total%3600/60);
     const ss = total%60;
 
-    cdD.textContent = dd;
+    cdD.textContent = past ? dd : dayGap;
     cdH.textContent = pad(hh);
     cdM.textContent = pad(mm);
     cdS.textContent = pad(ss);
@@ -876,10 +872,12 @@ document.querySelectorAll('.acc').forEach(acc => {
   function open(i){
     show(i);
     modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
   }
   function close(){
     modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
   }
   items.forEach((el, i) => el.addEventListener('click', () => open(i)));
