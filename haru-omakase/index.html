@@ -3,27 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>하루 오마카세</title>
-<meta name="description" content="밥 짓고 회 올려 손님 맞추는 저녁 오마카세 타이쿤!">
+<title>하루 스시</title>
+
+<meta name="description" content="밥 짓고 회 올려 손님 맞추는 저녁 스시 타이쿤!">
 <meta name="theme-color" content="#1c1410">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="하루 오마카세">
+<meta property="og:site_name" content="하루 스시">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://haun0519-cpu.github.io/oat_basket/haru-omakase/">
-<meta property="og:title" content="하루 오마카세">
-<meta property="og:description" content="밥 짓고 회 올려 손님 맞추는 저녁 오마카세 타이쿤!">
+<meta property="og:title" content="하루 스시">
+<meta property="og:description" content="밥 짓고 회 올려 손님 맞추는 저녁 스시 타이쿤!">
 <meta property="og:image" content="https://haun0519-cpu.github.io/oat_basket/haru-omakase/assets/og-image.jpg">
 <meta property="og:image:secure_url" content="https://haun0519-cpu.github.io/oat_basket/haru-omakase/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="저녁 오마카세 타이쿤 하루 오마카세 — 초밥 네 조각이 놓인 카운터">
+<meta property="og:image:alt" content="저녁 스시 타이쿤 하루 스시 — 초밥 네 조각이 놓인 카운터">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="하루 오마카세">
-<meta name="twitter:description" content="밥 짓고 회 올려 손님 맞추는 저녁 오마카세 타이쿤!">
+<meta name="twitter:title" content="하루 스시">
+<meta name="twitter:description" content="밥 짓고 회 올려 손님 맞추는 저녁 스시 타이쿤!">
 <meta name="twitter:image" content="https://haun0519-cpu.github.io/oat_basket/haru-omakase/assets/og-image.jpg">
 <link rel="icon" type="image/webp" href="assets/salmon.webp">
 <link rel="apple-touch-icon" href="assets/icon.png">
+
 <style>
 /* ===== 저녁 오마카세 다크 우드 · 호박빛 골드 팔레트 ===== */
 :root {
@@ -1942,7 +1944,7 @@ button {
   <header class="topbar">
     <div class="top-row">
       <button class="brand-btn" id="nameBtn" aria-label="초밥집 이름 바꾸기">
-        <span class="brand-title" id="brandTitle">하루 오마카세</span>
+        <span class="brand-title" id="brandTitle">하루 스시</span>
         <span class="edit-pen">✎</span>
       </button>
       <div class="hud-right">
@@ -2034,7 +2036,7 @@ button {
 <div class="overlay" id="startOverlay">
   <div class="sheet">
     <div class="hero-row" id="heroRow"></div>
-    <h1 class="sheet-title" id="startTitle">하루 오마카세</h1>
+    <h1 class="sheet-title" id="startTitle">하루 스시</h1>
 
     <!-- 최초 1회: 초밥집 이름 짓기 -->
     <div id="firstStart">
@@ -2115,7 +2117,7 @@ button {
 <!-- Result Overlay -->
 <div class="overlay hidden" id="resultOverlay">
   <div class="sheet">
-    <div class="res-shop" id="resShop">🏮 하루 오마카세</div>
+    <div class="res-shop" id="resShop">🏮 하루 스시</div>
     <h2 class="sheet-title" id="resultTitle">영업 마감!</h2>
     <p class="sheet-sub" id="resultSub">오늘도 고생했어요</p>
     <div class="week-badge" id="resWeekBadge"></div>
@@ -2149,8 +2151,8 @@ button {
 <div class="overlay hidden" id="bookOverlay">
   <div class="sheet">
     <h2 class="sheet-title">📖 게임 룰북</h2>
-    <p class="sheet-sub" id="rbSub">하루 오마카세의 모든 규칙·혜택 총정리</p>
-    <div class="rb-intro" id="rbIntro">🏮 하루 오마카세</div>
+    <p class="sheet-sub" id="rbSub">하루 스시의 모든 규칙·혜택 총정리</p>
+    <div class="rb-intro" id="rbIntro">🏮 하루 스시</div>
     <button class="secondary-btn rb-guide-btn" id="rbGuideBtn">📖 영업 시작 전 3초 설명서 다시 보기</button>
 
     <div class="rb-card">
@@ -2231,15 +2233,15 @@ button {
 <script>
 /* ================= 데이터 ================= */
 const SUSHI = [
-  { id: 'tamago',  name: '계란초밥', short: '계란', cost: 300,  price: 1000 },
-  { id: 'shrimp',  name: '새우초밥', short: '새우', cost: 500,  price: 1500 },
-  { id: 'halibut', name: '광어초밥', short: '광어', cost: 650,  price: 1900 },
-  { id: 'salmon',  name: '연어초밥', short: '연어', cost: 750,  price: 2200 },
-  { id: 'tuna',    name: '참치초밥', short: '참치', cost: 950,  price: 2700 },
-  { id: 'eel',     name: '장어초밥', short: '장어', cost: 1150, price: 3200 },
-  { id: 'uni',     name: '우니', short: '우니', cost: 1600, price: 4500, premium: true, unlockDay: 7, unlockCost: 200000 },
-  { id: 'otoro',   name: '오도로', short: '오도로', cost: 2000, price: 5800, premium: true, unlockDay: 15, unlockCost: 320000 },
-  { id: 'abalone', name: '전복', short: '전복', cost: 2600, price: 7400, premium: true, unlockDay: 20, unlockCost: 480000 }
+  { id: 'tamago',  name: '계란초밥', short: '계란', cost: 250,  price: 800 },
+  { id: 'shrimp',  name: '새우초밥', short: '새우', cost: 350,  price: 1000 },
+  { id: 'halibut', name: '광어초밥', short: '광어', cost: 450,  price: 1200 },
+  { id: 'salmon',  name: '연어초밥', short: '연어', cost: 500,  price: 1400 },
+  { id: 'tuna',    name: '참치초밥', short: '참치', cost: 600,  price: 1600 },
+  { id: 'eel',     name: '장어초밥', short: '장어', cost: 700,  price: 1800 },
+  { id: 'uni',     name: '우니', short: '우니', cost: 900,  price: 2500, premium: true, unlockDay: 7, unlockCost: 200000 },
+  { id: 'otoro',   name: '오도로', short: '오도로', cost: 1100, price: 3000, premium: true, unlockDay: 15, unlockCost: 320000 },
+  { id: 'abalone', name: '전복', short: '전복', cost: 1300, price: 3500, premium: true, unlockDay: 20, unlockCost: 480000 }
 ];
 const SUSHI_MAP = {};
 SUSHI.forEach(s => { SUSHI_MAP[s.id] = s; });
@@ -2315,7 +2317,7 @@ const KEYS = {
 };
 
 const ROUND_SEC = 60;
-const DEFAULT_NAME = '하루 오마카세';
+const DEFAULT_NAME = '하루 스시';
 
 /* ================= 상태 ================= */
 let bank = Number(localStorage.getItem(KEYS.bank) || 0) || 0;
@@ -2430,6 +2432,8 @@ let serving = false;
 let lastAutoCook = 0;
 let toastTimer = null;
 let audioCtx = null;
+let audioMaster = null;
+let audioUnlocked = false;
 
 /* ================= 유틸 ================= */
 function saveState() {
@@ -2498,11 +2502,17 @@ function setShopName(v, persist) {
 }
 
 /* ================= 오디오 (BGM + 효과음) ================= */
+const SFX_GAIN = 1.25;   /* 전체 효과음 마스터 볼륨 */
 function ensureAC() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    if (!audioCtx) audioCtx = new AC();
+    if (!audioCtx) {
+      audioCtx = new AC();
+      audioMaster = audioCtx.createGain();
+      audioMaster.gain.value = SFX_GAIN;
+      audioMaster.connect(audioCtx.destination);
+    }
     if (audioCtx.state === 'suspended') {
       const p = audioCtx.resume();
       if (p && p.catch) p.catch(() => {});
@@ -2510,6 +2520,34 @@ function ensureAC() {
     return audioCtx;
   } catch (e) { return null; }
 }
+
+/* iOS/Safari: 첫 터치 안에서 컨텍스트를 만들고 무음 1샘플로 잠금 해제 */
+function silentPing(ctx) {
+  if (audioUnlocked || !ctx) return;
+  try {
+    const b = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+    const s = ctx.createBufferSource();
+    s.buffer = b;
+    s.connect(ctx.destination);
+    s.start(0);
+    audioUnlocked = true;
+  } catch (e) {}
+}
+function unlockAudio() {
+  try {
+    const ctx = ensureAC();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      const p = ctx.resume();
+      if (p && p.then) p.then(() => silentPing(ctx)).catch(() => {});
+    } else {
+      silentPing(ctx);
+    }
+  } catch (e) {}
+}
+['pointerdown', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'].forEach(ev => {
+  try { window.addEventListener(ev, unlockAudio, { capture: true, passive: true }); } catch (e) { window.addEventListener(ev, unlockAudio, true); }
+});
 
 function playBgm() {
   if (muted || !bgmEl) return;
@@ -2531,6 +2569,7 @@ function playTone(freq, dur = 0.08, type = 'sine', vol = 0.07, delay = 0, slideT
   try {
     const ctx = ensureAC();
     if (!ctx) return;
+    const v = Math.min(0.85, vol);
     const t0 = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
@@ -2538,10 +2577,10 @@ function playTone(freq, dur = 0.08, type = 'sine', vol = 0.07, delay = 0, slideT
     osc.frequency.setValueAtTime(freq, t0);
     if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v), t0 + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(audioMaster || ctx.destination);
     osc.start(t0);
     osc.stop(t0 + dur + 0.03);
   } catch (e) {}
@@ -2570,77 +2609,84 @@ function playNoise(dur = 0.2, vol = 0.05, freq = 1200, delay = 0, q = 0.8, sweep
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     src.connect(flt);
     flt.connect(g);
-    g.connect(ctx.destination);
+    g.connect(audioMaster || ctx.destination);
     src.start(t0);
     src.stop(t0 + dur + 0.03);
   } catch (e) {}
 }
 
 const SFX = {
-  cookStart() {   /* 밥통 탭: 딸깍 + 보글보글 김 */
-    playTone(880, 0.025, 'square', 0.03);
-    playTone(660, 0.03, 'triangle', 0.035, 0.05);
-    playNoise(0.24, 0.045, 800, 0.07, 0.9, 2600);
-    playTone(392, 0.07, 'sine', 0.032, 0.12, 494);
-    playTone(440, 0.07, 'sine', 0.03, 0.22, 554);
-    playTone(523, 0.07, 'sine', 0.028, 0.32, 659);
+  cookStart() {   /* 밥통 탭: 딸깍! + 칙— 보글보글 김 */
+    playTone(1250, 0.022, 'square', 0.06);
+    playTone(780, 0.03, 'triangle', 0.065, 0.025);
+    playNoise(0.30, 0.10, 900, 0.06, 0.8, 3000);
+    playTone(392, 0.08, 'sine', 0.055, 0.12, 494);
+    playTone(440, 0.08, 'sine', 0.052, 0.22, 554);
+    playTone(523, 0.09, 'sine', 0.052, 0.32, 659);
   },
   cookDone() {    /* 밥 완성: 띠리링~ */
-    playTone(1047, 0.09, 'sine', 0.06);
-    playTone(1319, 0.09, 'sine', 0.055, 0.11);
-    playTone(1568, 0.22, 'sine', 0.06, 0.22);
-    playTone(1319, 0.14, 'triangle', 0.028, 0.24);
+    playTone(1047, 0.09, 'sine', 0.10);
+    playTone(1319, 0.09, 'sine', 0.095, 0.11);
+    playTone(1568, 0.22, 'sine', 0.10, 0.22);
+    playTone(1319, 0.14, 'triangle', 0.05, 0.24);
   },
-  rice() {        /* 밥 놓기: 도톰한 통! */
-    playTone(190, 0.12, 'sine', 0.075, 0, 105);
-    playTone(95, 0.13, 'triangle', 0.05, 0.005);
-    playNoise(0.05, 0.02, 480, 0, 0.7);
+  rice() {        /* 밥 놓기: 도톰하게 톡! 퐁 */
+    playTone(220, 0.10, 'sine', 0.14, 0, 150);
+    playTone(110, 0.16, 'triangle', 0.13, 0.005, 70);
+    playNoise(0.045, 0.06, 700, 0, 0.9);
   },
-  wasabiYes() {   /* 와사비 O: 상큼한 콕! */
-    playTone(880, 0.05, 'sine', 0.055, 0, 1320);
-    playTone(1760, 0.05, 'sine', 0.032, 0.035);
+  wasabiYes() {   /* 와사비 O: 챱! 상큼한 콕 */
+    playNoise(0.035, 0.05, 3600, 0, 1.2);
+    playTone(880, 0.05, 'sine', 0.11, 0, 1320);
+    playTone(1760, 0.06, 'sine', 0.075, 0.035);
   },
-  wasabiNo() {    /* 빼고!: 가벼운 톡 */
-    playTone(440, 0.05, 'triangle', 0.05, 0, 330);
+  wasabiNo() {    /* 빼고!: 가벼운 틱 */
+    playNoise(0.025, 0.05, 1800, 0, 1.5);
+    playTone(520, 0.05, 'triangle', 0.10, 0, 300);
+    playTone(260, 0.05, 'sine', 0.06, 0.03);
   },
   neta() {        /* 회 토핑 올리기: 쫀득 착! + 반짝 고음 */
-    playTone(520, 0.06, 'triangle', 0.07, 0, 720);
-    playTone(1568, 0.07, 'sine', 0.044, 0.04);
-    playTone(2093, 0.09, 'sine', 0.032, 0.09);
+    playNoise(0.04, 0.07, 2600, 0, 1.1);
+    playTone(480, 0.07, 'triangle', 0.14, 0, 820);
+    playTone(1568, 0.07, 'sine', 0.08, 0.04);
+    playTone(2093, 0.11, 'sine', 0.06, 0.085);
+  },
+  tick() {        /* 가벼운 '톡' (이미 놓여 있거나 짓는 중일 때) */
+    playTone(620, 0.03, 'triangle', 0.055);
   },
   serve(combo = 1) { /* 자동 서빙 성공: 띠링! (콤보↑ → 음높이↑) */
     const semis = Math.min(10, Math.max(0, combo - 1));
     const m = Math.pow(2, semis / 12);
-    playTone(880 * m, 0.07, 'sine', 0.06);
-    playTone(1320 * m, 0.1, 'sine', 0.055, 0.07);
-    playTone(1760 * m, 0.16, 'sine', 0.048, 0.15);
-    playTone(2637 * m, 0.12, 'sine', 0.022, 0.16);
+    playTone(880 * m, 0.07, 'sine', 0.10);
+    playTone(1320 * m, 0.1, 'sine', 0.095, 0.07);
+    playTone(1760 * m, 0.16, 'sine', 0.085, 0.15);
+    playTone(2637 * m, 0.12, 'sine', 0.04, 0.16);
   },
   wrong() {       /* 실수/패기: 삐빅 */
-    playTone(330, 0.08, 'square', 0.038);
-    playTone(247, 0.13, 'square', 0.038, 0.1);
+    playTone(330, 0.08, 'square', 0.06);
+    playTone(247, 0.13, 'square', 0.06, 0.1);
   },
-  trash() { playTone(300, 0.05, 'triangle', 0.045, 0, 220); },
+  trash() { playTone(300, 0.05, 'triangle', 0.08, 0, 220); },
   leave() {
-    playTone(330, 0.12, 'triangle', 0.05, 0, 180);
-    playTone(220, 0.16, 'sine', 0.04, 0.1, 140);
+    playTone(330, 0.12, 'triangle', 0.08, 0, 180);
+    playTone(220, 0.16, 'sine', 0.065, 0.1, 140);
   },
   start() {       /* 영업 시작 멜로디 */
-    playTone(523, 0.08, 'sine', 0.055);
-    playTone(659, 0.08, 'sine', 0.055, 0.08);
-    playTone(784, 0.12, 'sine', 0.055, 0.16);
-    playTone(1047, 0.2, 'sine', 0.05, 0.25);
+    playTone(523, 0.08, 'sine', 0.09);
+    playTone(659, 0.08, 'sine', 0.09, 0.08);
+    playTone(784, 0.12, 'sine', 0.09, 0.16);
+    playTone(1047, 0.2, 'sine', 0.085, 0.25);
   },
   end() {         /* 영업 마감 멜로디 */
-    playTone(784, 0.1, 'sine', 0.055);
-    playTone(659, 0.1, 'sine', 0.055, 0.11);
-    playTone(523, 0.18, 'sine', 0.055, 0.22);
+    playTone(784, 0.1, 'sine', 0.09);
+    playTone(659, 0.1, 'sine', 0.09, 0.11);
+    playTone(523, 0.18, 'sine', 0.09, 0.22);
   },
   buy() {         /* 상점 구매: 동전 짤랑! */
-    playTone(1318, 0.05, 'square', 0.028);
-    playTone(1760, 0.06, 'square', 0.028, 0.05);
-    playTone(2093, 0.16, 'sine', 0.052, 0.11);
-    playTone(1568, 0.13, 'sine', 0.038, 0.13);
+    playTone(1318, 0.05, 'square', 0.05);
+    playTone(1760, 0.06, 'square', 0.05, 0.05);
+    playTone(2093, 0.16, 'sine', 0.085, 0.11);
+    playTone(1568, 0.13, 'sine', 0.06, 0.13);
   }
 };
 
@@ -3214,7 +3260,7 @@ function finishCook() {
 
 function onCooker() {
   if (!playing || paused) return;
-  if (cooking) return;
+  if (cooking) { SFX.tick(); return; }
   const maxR = MAX_RICE[upg.cooker];
   if (riceStock >= maxR) {
     showToast('밥통에 밥이 가득해요!', '');
@@ -3226,7 +3272,7 @@ function onCooker() {
 
 function onRice() {
   if (!playing || paused || serving) return;
-  if (board.rice) return;
+  if (board.rice) { SFX.tick(); return; }
   if (riceStock <= 0) {
     showToast('밥이 없어요! 밥통을 눌러 지어 주세요', 'bad');
     playTone(190, 0.12, 'triangle', 0.06);
@@ -3254,7 +3300,7 @@ function onWasabi(flag) {
     rbtn.classList.add('nudge');
     return;
   }
-  if (board.wasabi === flag) return;
+  if (board.wasabi === flag) { SFX.tick(); return; }
   board.wasabi = flag;
   if (flag) SFX.wasabiYes(); else SFX.wasabiNo();
   bouncePreview();
@@ -3583,7 +3629,7 @@ function endDay() {
   document.getElementById('resultTitle').textContent = `DAY ${finishedDay} 마감!`;
   let sub;
   if (ti > beforeTier) sub = `🎉 가게 등급 업! ${TIERS[ti].emoji} ${TIERS[ti].name}`;
-  else if (dayProfit >= 25000) sub = '오마카세 대박! 미슐랭이 멀지 않았어요 ⭐';
+  else if (dayProfit >= 25000) sub = '초밥 대박! 미슐랭이 멀지 않았어요 ⭐';
   else if (dayProfit >= 12000) sub = '오늘도 알찬 영업! 내일은 더 바빠져요';
   else sub = '차근차근! 상점 스텝업으로 장비를 키워 봐요';
   document.getElementById('resultSub').textContent = sub;
@@ -3638,6 +3684,7 @@ function buyUpgrade(id) {
   renderTop();
   renderBoard();
   updateCookUI(0);
+  renderGuests();   /* 판매가 업글 즉시 손님 주문 금액에도 반영 */
 }
 
 function buyUnlock(id) {
@@ -3661,6 +3708,7 @@ function buyUnlock(id) {
   renderStaticMenus();
   renderTop();
   renderBoard();
+  renderGuests();
 }
 
 /* ================= 명예의 전당 (주간 TOP 5) ================= */
@@ -3706,7 +3754,7 @@ async function copyHallRecord() {
     return;
   }
   const t = records[0];
-  const text = `🍣 하루 오마카세 ${t.shop} · DAY ${t.dayFrom}–${t.dayTo} / 최고 주간 매출 ${fmt(t.sales)} 달성! (순수익 ${fmt(t.profit)})`;
+  const text = `🍣 하루 스시 ${t.shop} · DAY ${t.dayFrom}–${t.dayTo} / 최고 주간 매출 ${fmt(t.sales)} 달성! (순수익 ${fmt(t.profit)})`;
   let ok = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
