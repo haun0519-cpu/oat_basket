@@ -281,9 +281,7 @@ button {
 }
 
 .guest-slot {
-  background: linear-gradient(180deg, rgba(58,42,33,.90), rgba(44,31,23,.92));
-  backdrop-filter: blur(9px) saturate(1.1);
-  -webkit-backdrop-filter: blur(9px) saturate(1.1);
+  background: linear-gradient(180deg, rgba(58,42,33,.95), rgba(40,28,21,.96));
   border: 1.5px solid var(--line);
   border-radius: 20px;
   padding: 7px 7px 6px;
@@ -1094,9 +1092,7 @@ button {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9,6,4,.62);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  background: rgba(9,6,4,.76);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3578,6 +3574,8 @@ function launchFlight(slotIdx, sushiId, onArrive) {
   const img = document.createElement('img');
   img.src = `assets/${sushiId}.webp`;
   img.className = 'flyer';
+  img.style.willChange = 'transform, opacity';
+  img.style.backfaceVisibility = 'hidden';
   img.style.width = w + 'px';
   img.style.left = (x1 - w / 2) + 'px';
   img.style.top = (y1 - w * 0.37) + 'px';
