@@ -3041,8 +3041,7 @@ function renderBoard() {
       (board.wasabi ? `<img class="pv-wasabi" src="assets/wasabi.webp" alt="">` : '');
     hint.textContent = board.wasabi ? '와사비 O · 이제 회를 탭하면 슝~' : '🚫 빼고! · 이제 회를 탭하면 슝~';
   } else {
-    pv.innerHTML = `<img class="pv-sushi" src="assets/${board.neta}.webp" alt="">` +
-      (board.wasabi ? `<img class="pv-wasabi top" src="assets/wasabi.webp" alt="">` : '');
+    pv.innerHTML = `<img class="pv-sushi" src="assets/${board.neta}.webp" alt="">`;
     const s = SUSHI_MAP[board.neta];
     hint.textContent = `${s.short}${board.wasabi ? ' · 와사비 O' : ' · 빼고!'} — 슝!`;
   }
