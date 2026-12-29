@@ -3452,7 +3452,7 @@ function onNeta(id) {
   SFX.neta();
   bouncePreview();
   renderBoard();
-  setTimeout(resolveServe, 150);
+  setTimeout(resolveServe, 360);
 }
 
 function resolveServe() {
@@ -3549,8 +3549,14 @@ function serveMatch(idx, itemIdx) {
     if (allDone) {
       setTimeout(() => playTone(1319, 0.12, 'sine', 0.04), 120);
       setTimeout(() => {
-        if (slots[idx] === g) { slots[idx] = makeOrder(); renderGuests(); }
-      }, 520);
+        if (slots[idx] === g) {
+          slots[idx] = null;
+          renderGuests();
+          setTimeout(() => {
+            if (slots[idx] === null && running && !paused) { slots[idx] = makeOrder(); renderGuests(); }
+          }, 1400);
+        }
+      }, 650);
     } else {
       setTimeout(() => { if (slots[idx] === g) { g.mood = ''; renderGuests(); } }, 420);
     }
@@ -3577,7 +3583,7 @@ function launchFlight(slotIdx, sushiId, onArrive) {
   img.style.top = (y1 - w * 0.37) + 'px';
   document.getElementById('fxLayer').appendChild(img);
   const dx = x2 - x1, dy = y2 - y1;
-  const dur = 380;
+  const dur = 560;
   let finished = false;
   const finish = () => {
     if (finished) return;
