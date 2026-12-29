@@ -3553,7 +3553,7 @@ function serveMatch(idx, itemIdx) {
           slots[idx] = null;
           renderGuests();
           setTimeout(() => {
-            if (slots[idx] === null && running && !paused) { slots[idx] = makeOrder(); renderGuests(); }
+            if (slots[idx] === null && playing) { slots[idx] = makeOrder(); renderGuests(); }
           }, 1400);
         }
       }, 650);
