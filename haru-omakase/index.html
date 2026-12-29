@@ -2089,7 +2089,7 @@ button {
       <li><span class="g-num">3</span><div><b>와사비 고르기</b><p>손님 주문 보고 <b>와사비 O</b> / <b>빼고!</b>를 눌러요</p></div></li>
       <li><span class="g-num">4</span><div><b>회 누르기</b><p>회를 누르면 주문 맞는 손님한테 <b>자동 서빙!</b></p></div></li>
     </ol>
-    <p class="guide-tip">💡 60초 영업이 끝나면 자동으로 다음 DAY로! DAY가 오를수록 손님이 빨리 오고 인내심이 짧아져요. DAY 3 우니 · DAY 5 오도로 · DAY 7 전복 해금!</p>
+    <p class="guide-tip">💡 60초 영업이 끝나면 자동으로 다음 DAY로! DAY가 오를수록 손님이 빨리 오고 인내심이 짧아져요. DAY 7 우니 · DAY 15 오도로 · DAY 20 전복 해금!</p>
     <button class="primary-btn" id="guideStartBtn">네, 알겠어요! 영업 시작!</button>
     <button class="secondary-btn" id="guideBookBtn">📖 전체 게임 룰북 보기</button>
   </div>
@@ -2237,9 +2237,9 @@ const SUSHI = [
   { id: 'salmon',  name: '연어초밥', short: '연어', cost: 750,  price: 2200 },
   { id: 'tuna',    name: '참치초밥', short: '참치', cost: 950,  price: 2700 },
   { id: 'eel',     name: '장어초밥', short: '장어', cost: 1150, price: 3200 },
-  { id: 'uni',     name: '우니', short: '우니', cost: 1600, price: 4500, premium: true, unlockDay: 3, unlockCost: 200000 },
-  { id: 'otoro',   name: '오도로', short: '오도로', cost: 2000, price: 5800, premium: true, unlockDay: 5, unlockCost: 320000 },
-  { id: 'abalone', name: '전복', short: '전복', cost: 2600, price: 7400, premium: true, unlockDay: 7, unlockCost: 480000 }
+  { id: 'uni',     name: '우니', short: '우니', cost: 1600, price: 4500, premium: true, unlockDay: 7, unlockCost: 200000 },
+  { id: 'otoro',   name: '오도로', short: '오도로', cost: 2000, price: 5800, premium: true, unlockDay: 15, unlockCost: 320000 },
+  { id: 'abalone', name: '전복', short: '전복', cost: 2600, price: 7400, premium: true, unlockDay: 20, unlockCost: 480000 }
 ];
 const SUSHI_MAP = {};
 SUSHI.forEach(s => { SUSHI_MAP[s.id] = s; });
@@ -3062,6 +3062,9 @@ function renderRulebook() {
   }
   const dcF = dayConfig(999);
   dayLines.push(`<li><b>DAY 8+ (상한 없음)</b> — 2개 주문 ${Math.round(dcF.p2 * 100)}% · 3개 주문 ${Math.round(dcF.p3 * 100)}% · 인내심 -${Math.round((1 - dcF.patMul) * 100)}% · 등장 간격 ${(dcF.spawnMs / 1000).toFixed(1)}초 · 콤보 단위 ${fmt(dcF.comboUnit)}으로 고정. DAY 100 · 365도 계속! 🍣</li>`);
+  PREMIUM.filter(s => s.unlockDay > 7).sort((a, b) => a.unlockDay - b.unlockDay).forEach(s => {
+    dayLines.push(`<li><b>DAY ${s.unlockDay}</b> — ✨ ${s.name} 해금 (해금비 ${fmt(s.unlockCost)})</li>`);
+  });
   dayLines.push(`<li>📅 <b>DAY 진행</b>: 영업을 마치면 <b>버튼 하나로 다음 DAY</b>로 넘어가요.  7일을 채우면 주간 결산이 명예의 전당 TOP 5에 기록돼요.</li>`);
   document.getElementById('rbLevelList').innerHTML = dayLines.join('');
 
