@@ -2482,6 +2482,7 @@ if (bgmEl) { try { bgmEl.volume = 0.32; } catch (e) {} }
 
 let playing = false;
 let paused = false;
+let closing = false;
 let modal = null;
 let hallReturn = null;
 let timeLeft = ROUND_SEC;
@@ -2939,7 +2940,7 @@ function renderTop() {
 function renderGuests() {
   const area = document.getElementById('guestArea');
   area.innerHTML = slots.map((g, idx) => {
-    if (!g) return `<div class="guest-slot empty">손님 입장 대기…</div>`;
+    if (!g) return `<div class="guest-slot empty">${closing ? '마감 완료 ✓' : '손님 입장 대기…'}</div>`;
     const pct = Math.max(0, Math.min(100, (g.pat / g.maxPat) * 100));
     const pcls = pct > 55 ? '' : (pct > 28 ? 'mid' : 'low');
     const total = g.items.reduce((acc, it) => acc + sellPrice(SUSHI_MAP[it.id]), 0);
@@ -3549,7 +3550,7 @@ function serveMatch(idx, itemIdx) {
           slots[idx] = null;
           renderGuests();
           setTimeout(() => {
-            if (slots[idx] === null && playing) { slots[idx] = makeOrder(); renderGuests(); }
+            if (slots[idx] === null && playing && !closing) { slots[idx] = makeOrder(); renderGuests(); }
           }, 1400);
         }
       }, 650);
@@ -3641,7 +3642,7 @@ function tickFn() {
       adjustProfit(-LEAVE_FEE);
       showToast(`${g.name}님 이탈 · -${fmt(LEAVE_FEE)}`, 'bad');
       SFX.leave();
-      slots[idx] = makeOrder();
+      slots[idx] = closing ? null : makeOrder();
       replaced = true;
     }
   });
@@ -3649,13 +3650,21 @@ function tickFn() {
   renderTop();
   if (replaced) renderGuests();
   else updatePatienceBars();
-  if (timeLeft <= 0) endDay();
+  if (timeLeft <= 0) {
+    if (!closing) {
+      closing = true;
+      showToast('🔔 마감 시간! 남은 손님까지 서빙해요!', 'good');
+      renderGuests();
+    }
+    if (slots.every(s => !s) && !serving) endDay();
+  }
 }
 
 /* ================= 시작 / 마감 ================= */
 function startDay() {
   playing = true;
   paused = false;
+  closing = false;
   modal = null;
   guideReturn = null;
   dayStartLevel = level;
