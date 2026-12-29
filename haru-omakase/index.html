@@ -155,7 +155,7 @@ button {
   min-width: 0;
 }
 
-.tier-chip, .lv-chip {
+.tier-chip, .day-chip {
   font-size: 10px;
   font-weight: 800;
   padding: 1px 7px;
@@ -164,8 +164,8 @@ button {
   line-height: 1.45;
 }
 
-.tier-chip { background: rgba(235,185,98,.16); color: #F0D7A4; border: 1px solid rgba(235,185,98,.30); }
-.lv-chip { background: rgba(235,185,98,.92); color: #2a1a0c; font-variant-numeric: tabular-nums; }
+.tier-chip { background: rgba(235,185,98,.16); color: #F0D7A4; border: 1px solid rgba(235,185,98,.30); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.day-chip { background: rgba(235,185,98,.92); color: #2a1a0c; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
 
 .hud-right {
   display: flex;
@@ -1481,19 +1481,14 @@ button {
 
 .next-preview b { color: var(--gold-soft); }
 
-/* ---------- Level progress ---------- */
-.lv-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-.lv-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(0,0,0,.45); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
-.lv-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E57359, #EBB962, #F6D79A); transition: width .25s ease; box-shadow: 0 0 8px rgba(235,185,98,.6); }
-.lv-remain { font-size: 10px; font-weight: 800; color: var(--gold-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ---------- Weekly progress ---------- */
+.week-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.week-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(0,0,0,.45); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
+.week-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E57359, #EBB962, #F6D79A); transition: width .25s ease; box-shadow: 0 0 8px rgba(235,185,98,.6); }
+.week-label { font-size: 10px; font-weight: 800; color: var(--gold-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .prog-track { height: 8px; border-radius: 999px; background: rgba(0,0,0,.42); overflow: hidden; margin: 0 0 10px; box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
 .prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E57359, #EBB962, #F6D79A); transition: width .3s ease; }
-
-.lvup { position: fixed; left: 50%; top: 34%; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 12px 28px; border-radius: 22px; background: radial-gradient(circle at 50% 0%, #5a3c22, #2c1c12); border: 2px solid var(--gold); box-shadow: 0 0 40px rgba(235,185,98,.55), 0 18px 40px rgba(0,0,0,.6); animation: lvupPop 1.6s ease forwards; z-index: 70; pointer-events: none; white-space: nowrap; }
-.lvup small { font-family: "Barlow Condensed", sans-serif; letter-spacing: .18em; font-size: 12px; color: var(--gold); font-weight: 700; }
-.lvup b { font-family: "Hahmlet", serif; font-size: 22px; color: var(--gold-soft); }
-@keyframes lvupPop { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.6); } 15% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); } 25% { transform: translate(-50%,-50%) scale(1); } 80% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-70%) scale(.96); } }
 
 /* ---------- Rulebook ---------- */
 .rb-intro {
@@ -1725,54 +1720,6 @@ button {
 .rb-card li { color: #DCE3EC; }
 .rb-card li b { color: var(--nv-gold-soft); }
 .rb-note { color: var(--nv-dim); }
-
-/* 레벨업 도전 버튼 & 게이지 */
-.lv-up-btn {
-  flex: 0 0 auto;
-  border: 1.5px solid rgba(236,163,181,.78);
-  background: linear-gradient(180deg, #F3DBA4, #D9B56C);
-  color: #172231;
-  font-weight: 900;
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 0 12px rgba(236,163,181,.55), 0 2px 0 var(--nv-gold-deep);
-  animation: lvReadyPulse 1.2s ease-in-out infinite;
-  white-space: nowrap;
-  line-height: 1.35;
-}
-.lv-up-btn.pressed, .lv-up-btn:active { transform: translateY(1px) scale(.96); }
-@keyframes lvReadyPulse {
-  0%, 100% { box-shadow: 0 0 10px rgba(236,163,181,.45), 0 2px 0 var(--nv-gold-deep); }
-  50% { box-shadow: 0 0 18px rgba(236,163,181,.9), 0 2px 0 var(--nv-gold-deep); }
-}
-.lv-fill.ready {
-  background: linear-gradient(90deg, var(--nv-sakura), #F6D79A, var(--nv-sakura), #F6D79A);
-  background-size: 200% 100%;
-  animation: lvShimmer 1.3s linear infinite;
-  box-shadow: 0 0 12px rgba(236,163,181,.8);
-}
-@keyframes lvShimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: 0% 0; }
-}
-
-/* 결과 화면 스테이지 오픈 안내 */
-.stage-open {
-  display: none;
-  background: linear-gradient(180deg, rgba(236,163,181,.18), rgba(217,181,108,.10));
-  border: 1.5px solid rgba(236,163,181,.55);
-  border-radius: 16px;
-  padding: 9px 11px;
-  margin: 0 0 12px;
-  font-size: 12px;
-  color: var(--nv-cream);
-  line-height: 1.55;
-  text-align: center;
-}
-.stage-open.show { display: block; }
-.stage-open b { color: #F9D3DD; }
 
 /* 이어하기 웰컴 카드 */
 .welcome-grid {
@@ -2007,7 +1954,7 @@ button {
     <div class="top-row second">
       <div class="brand-sub">
         <span class="tier-chip" id="tierChip">🍙 초보 초밥집</span>
-        <span class="lv-chip" id="dayBadge">DAY 1 · Lv.1</span>
+        <span class="day-chip" id="dayBadge">DAY 1</span>
       </div>
       <div class="icon-row">
         <button class="icon-btn" id="pauseBtn" aria-label="일시정지">⏸</button>
@@ -2016,10 +1963,9 @@ button {
         <button class="icon-btn" id="soundBtn" aria-label="소리">🔊</button>
       </div>
     </div>
-    <div class="lv-row">
-      <div class="lv-track"><div class="lv-fill" id="lvFill"></div></div>
-      <span class="lv-remain" id="lvRemain">다음 Lv.2까지 ₩15,000</span>
-      <button class="lv-up-btn hidden" id="lvUpBtn">Lv.2 도전! ›</button>
+    <div class="week-row">
+      <div class="week-track"><div class="week-fill" id="weekFill"></div></div>
+      <span class="week-label" id="weekLabel">1주차 · 0/7일</span>
     </div>
   </header>
 
@@ -2101,11 +2047,11 @@ button {
         <input class="name-input" id="startNameInput" type="text" maxlength="12" placeholder="예: 달빛 오마카세" autocomplete="off" autocapitalize="off" spellcheck="false">
       </div>
       <div class="start-level">
-        <span class="start-lv-badge" id="startLvBadge">DAY 1 · Lv.1 입문</span>
+        <span class="start-lv-badge" id="startLvBadge">DAY 1</span>
         <span class="start-tier" id="startTier">🍙 초보 초밥집</span>
       </div>
       <p class="start-lv-line" id="startLvLine">2개 주문 30% · 인내심 22~28초</p>
-      <p class="start-lv-line" id="startLvProgress" style="margin-top:-7px;">누적 순수익 ₩0 · 다음 Lv.2까지 ₩15,000</p>
+      <p class="start-lv-line" id="startLvProgress" style="margin-top:-7px;">📅 1주차 0/7일 · 주간 매출 ₩0</p>
       <div class="price-table" id="startMenuPreview"></div>
       <p class="best-line" id="bestLine">누적 자금 ₩0</p>
       <button class="primary-btn" id="startBtn">🏮 오픈하기</button>
@@ -2116,12 +2062,12 @@ button {
     <div id="continueStart" class="hidden">
       <p class="sheet-sub">어서 오세요! 어제의 영업이 이어서 기다리고 있어요 🍣</p>
       <div class="welcome-grid">
-        <div class="welcome-stat"><span>현재 레벨 · 날짜</span><b id="contLevel">Lv.1 · DAY 1</b></div>
-        <div class="welcome-stat"><span>보유 자금</span><b id="contBank">₩0</b></div>
+        <div class="welcome-stat"><span>지금 DAY</span><b id="contLevel">DAY 1</b></div>
+        <div class="welcome-stat"><span>가게 자금</span><b id="contBank">₩0</b></div>
       </div>
       <div class="welcome-tier" id="contTier">🍙 초보 초밥집</div>
-      <p class="start-lv-line" id="contProgress">다음 Lv.2까지 ₩15,000</p>
-      <button class="primary-btn" id="contBtn">▶ 이어하기 (Lv.1 · DAY 1)</button>
+      <p class="start-lv-line" id="contProgress">📅 1주차 0/7일 진행 · 주간 매출 ₩0</p>
+      <button class="primary-btn" id="contBtn">▶ 이어하기 (DAY 1)</button>
       <div class="welcome-links">
         <button class="mini-link" id="contShopBtn">🛒 상점</button>
         <button class="mini-link" id="contBookBtn">📖 룰북</button>
@@ -2143,20 +2089,9 @@ button {
       <li><span class="g-num">3</span><div><b>와사비 고르기</b><p>손님 주문 보고 <b>와사비 O</b> / <b>빼고!</b>를 눌러요</p></div></li>
       <li><span class="g-num">4</span><div><b>회 누르기</b><p>회를 누르면 주문 맞는 손님한테 <b>자동 서빙!</b></p></div></li>
     </ol>
-    <p class="guide-tip">💡 목표 수익 달성 시 상단/마감 화면에서 직접 눌러 다음 레벨(Lv.)로 승급!</p>
+    <p class="guide-tip">💡 60초 영업이 끝나면 자동으로 다음 DAY로! DAY가 오를수록 손님이 빨리 오고 인내심이 짧아져요. DAY 3 우니 · DAY 5 오도로 · DAY 7 전복 해금!</p>
     <button class="primary-btn" id="guideStartBtn">네, 알겠어요! 영업 시작!</button>
     <button class="secondary-btn" id="guideBookBtn">📖 전체 게임 룰북 보기</button>
-  </div>
-</div>
-
-<!-- Stage Open Confirm Overlay -->
-<div class="overlay hidden" id="stageOverlay">
-  <div class="sheet">
-    <h2 class="sheet-title" id="stageTitle">🎉 Lv.2 도전!</h2>
-    <p class="sheet-sub" id="stageSub">누적 순수익 목표를 달성했어요. 지금 다음 레벨로 승급할까요?</p>
-    <div class="stage-open show" id="stageBrief" style="text-align:left;"></div>
-    <button class="primary-btn" id="stageGoBtn">🚀 Lv.2 도전 시작</button>
-    <button class="secondary-btn" id="stageStayBtn">이 레벨로 더 영업</button>
   </div>
 </div>
 
@@ -2169,7 +2104,7 @@ button {
       <div class="shop-tier" id="shopTierLine">다음 등급까지 ₩0</div>
     </div>
     <div class="upg-list" id="upgList"></div>
-    <div class="shop-menu-title prem-title">✨ 프리미엄 재료 (레벨 달성 시 오픈)</div>
+    <div class="shop-menu-title prem-title">✨ 프리미엄 재료 (DAY 달성 시 오픈)</div>
     <div class="upg-list prem-list" id="premList"></div>
     <div class="shop-menu-title">메뉴판 · 지금 적용되는 원가와 순수익</div>
     <div class="price-table" id="shopPriceTable"></div>
@@ -2188,14 +2123,11 @@ button {
       <div class="result-stat"><span>오늘 순수익</span><b id="resProfit">₩0</b></div>
       <div class="result-stat"><span>제공 접시</span><b id="resServed">0점</b></div>
       <div class="result-stat"><span>최고 콤보</span><b id="resCombo">x1</b></div>
-      <div class="result-stat"><span>누적 자금</span><b id="resBank">₩0</b></div>
+      <div class="result-stat"><span>가게 자금</span><b id="resBank">₩0</b></div>
     </div>
     <div class="next-preview" id="resNext">다음 DAY</div>
-    <div class="stage-open" id="resStageOpen"></div>
-    <div class="prog-track"><div class="prog-fill" id="resLvFill"></div></div>
-    <button class="primary-btn" id="nextLvBtn" style="display:none;">🚀 다음 레벨(Lv.2) 시작</button>
+    <div class="prog-track"><div class="prog-fill" id="resWeekFill"></div></div>
     <button class="primary-btn" id="nextDayBtn">다음 날 영업 시작</button>
-    <button class="secondary-btn" id="sameLvBtn" style="display:none;">현재 레벨(Lv.1)로 더 영업</button>
     <button class="secondary-btn" id="openShopFromResBtn">🛒 상점 · 스텝업 보러 가기</button>
     <button class="secondary-btn" id="resHallBtn">🏆 명예의 전당</button>
   </div>
@@ -2236,7 +2168,7 @@ button {
     <div class="rb-card">
       <h3>2. 보너스 · 패널티</h3>
       <ul>
-        <li>🔥 <b>연속 콤보</b>: 3연속부터 <b id="rbCombo">(콤보−2) × ₩200</b> 보너스 (지금 Lv.<span id="rbLvNum">1</span> 기준 · 최대 콤보 x10)</li>
+        <li>🔥 <b>연속 콤보</b>: 3연속부터 <b id="rbCombo">(콤보−2) × ₩200</b> 보너스 (지금 DAY <span id="rbDayNum">1</span> 기준 · 최대 콤보 x10)</li>
         <li>🧂 <b>생와사비 강판 팁</b>: 와사비 O 주문을 정확히 맞추면 <b id="rbTip">+₩0</b> (Lv.0 ₩0 → Lv.1 +₩300 → Lv.2 +₩600 → Lv.3 +₩1,000 → MAX +₩1,500)</li>
         <li>🗑 <b>잘못 만든 초밥 폐기비</b>: 주문과 다른 초밥을 올리면 <b>-₩200</b> · 콤보 초기화</li>
         <li>😿 <b>손님 이탈</b>: 인내심이 0이 되어 떠나면 <b>-₩500</b> · 콤보 초기화</li>
@@ -2250,10 +2182,10 @@ button {
     </div>
 
     <div class="rb-card">
-      <h3>4. 레벨(DAY) &amp; 보조 고양이 셰프</h3>
+      <h3>4. DAY 난이도 &amp; 보조 고양이 셰프</h3>
       <ul id="rbLevelList"></ul>
       <ul style="margin-top:6px;">
-        <li>🎯 <b>스테이지형 승급</b>: 누적 순수익 목표를 달성하면 상단 게이지가 <b>100%로 반짝이며</b> <b>Lv.N 도전! ›</b> 버튼이 떠요. 영업 마감 화면의 <b>다음 레벨(Lv.N) 시작</b> 버튼을 <b>직접 눌러야</b> 다음 레벨로 승급해요 — 자동 승급 없음! 더 연습하고 싶으면 <b>현재 레벨로 더 영업</b>을 누르면 돼요.</li>
+        <li>📅 <b>DAY 진행</b>: 60초 영업을 마치면 마감 화면에서 <b>다음 날 영업 시작</b>을 누르면 <b>DAY</b>가 1씩 올라가요. 상한 없이 <b>DAY 100 · 365+</b>까지 계속되고, 난이도는 <b>DAY 8부터 최저 인내심·최대 주문 비중</b>으로 고정돼 끝없이 쫄깃하게 이어져요.</li>
         <li>🐱 <b>보조 고양이 셰프</b>: 밥이 <b>1공기 이하</b>가 되면 자동 취사 (Lv.1 14초 쿨다운 → Lv.2 7초 → Lv.3 즉시 리필!)</li>
         <li>🏮 <b>가게 등급</b>(누적 매출 기준): 🍙 초보 초밥집 → 🍣 동네 인기 오마카세(₩80,000) → 🏮 줄 서는 스시바(₩250,000) → ⭐ 미슐랭 카운터(₩600,000)</li>
       </ul>
@@ -2305,9 +2237,9 @@ const SUSHI = [
   { id: 'salmon',  name: '연어초밥', short: '연어', cost: 750,  price: 2200 },
   { id: 'tuna',    name: '참치초밥', short: '참치', cost: 950,  price: 2700 },
   { id: 'eel',     name: '장어초밥', short: '장어', cost: 1150, price: 3200 },
-  { id: 'uni',     name: '우니', short: '우니', cost: 1600, price: 4500, premium: true, unlockLv: 3, unlockCost: 200000 },
-  { id: 'otoro',   name: '오도로', short: '오도로', cost: 2000, price: 5800, premium: true, unlockLv: 5, unlockCost: 320000 },
-  { id: 'abalone', name: '전복', short: '전복', cost: 2600, price: 7400, premium: true, unlockLv: 7, unlockCost: 480000 }
+  { id: 'uni',     name: '우니', short: '우니', cost: 1600, price: 4500, premium: true, unlockDay: 3, unlockCost: 200000 },
+  { id: 'otoro',   name: '오도로', short: '오도로', cost: 2000, price: 5800, premium: true, unlockDay: 5, unlockCost: 320000 },
+  { id: 'abalone', name: '전복', short: '전복', cost: 2600, price: 7400, premium: true, unlockDay: 7, unlockCost: 480000 }
 ];
 const SUSHI_MAP = {};
 SUSHI.forEach(s => { SUSHI_MAP[s.id] = s; });
@@ -2375,7 +2307,7 @@ const KEYS = {
   sales: 'sushi_sales_v2',
   name: 'sushi_shop_name_v1',
   lifetime: 'sushi_lifetime_v2',
-  level: 'sushi_level_v2',
+  /* 예전 레벨 저장값 'sushi_level_v2'는 이제 읽지도 쓰지도 않고 그대로 둔다 */
   guide: 'sushi_seen_guide_v1',
   unlocks: 'sushi_unlocks_v1',
   week: 'sushi_week_acc_v1',
@@ -2384,7 +2316,6 @@ const KEYS = {
 
 const ROUND_SEC = 60;
 const DEFAULT_NAME = '하루 오마카세';
-const MAX_LEVEL = 30;
 
 /* ================= 상태 ================= */
 let bank = Number(localStorage.getItem(KEYS.bank) || 0) || 0;
@@ -2392,8 +2323,6 @@ let day = Math.max(1, Number(localStorage.getItem(KEYS.day) || 1) || 1);
 let best = Number(localStorage.getItem(KEYS.best) || 0) || 0;
 let totalSales = Number(localStorage.getItem(KEYS.sales) || 0) || 0;
 let lifetimeProfit = Number(localStorage.getItem(KEYS.lifetime) || 0) || 0;
-let level = 1;
-let dayStartLevel = 1;
 let dayStartTier = 0;
 let shopName = DEFAULT_NAME;          
 let guideMode = 'onboard';
@@ -2430,15 +2359,6 @@ let unlocked = { uni: false, otoro: false, abalone: false };
   } catch (e) {}
 })();
 let muted = localStorage.getItem(KEYS.muted) === '1';
-(function loadLevel() {
-  try {
-    const raw = localStorage.getItem(KEYS.level);
-    if (raw !== null && raw !== '') level = Math.max(1, Math.min(MAX_LEVEL, Math.floor(Number(raw)) || 1));
-    else level = Math.max(1, Math.min(MAX_LEVEL, levelForProfit(lifetimeProfit)));
-  } catch (e) {
-    level = Math.max(1, Math.min(MAX_LEVEL, levelForProfit(lifetimeProfit)));
-  }
-})();
 let weekAcc = { week: 1, days: 0, sales: 0, profit: 0 };
 (function loadWeekAcc() {
   try {
@@ -2464,14 +2384,20 @@ let records = [];
     if (raw) {
       const arr = JSON.parse(raw);
       if (Array.isArray(arr)) {
-        records = arr.filter(r => r && typeof r === 'object').map(r => ({
-          week: Math.max(1, Math.floor(Number(r.week) || 1)),
-          level: Math.max(1, Math.floor(Number(r.level) || 1)),
-          sales: Math.max(0, Number(r.sales) || 0),
-          profit: Math.max(0, Number(r.profit) || 0),
-          shop: String(r.shop || DEFAULT_NAME).slice(0, 12),
-          grade: String(r.grade || '')
-        })).sort((a, b) => b.sales - a.sales || b.profit - a.profit).slice(0, 5);
+        records = arr.filter(r => r && typeof r === 'object').map(r => {
+          const wk = Math.max(1, Math.floor(Number(r.week) || 1));
+          const df = Math.floor(Number(r.dayFrom) || 0);
+          const dt = Math.floor(Number(r.dayTo) || 0);
+          return {
+            week: wk,
+            dayFrom: df > 0 ? df : (wk - 1) * 7 + 1,
+            dayTo: dt > 0 ? dt : wk * 7,
+            sales: Math.max(0, Number(r.sales) || 0),
+            profit: Math.max(0, Number(r.profit) || 0),
+            shop: String(r.shop || DEFAULT_NAME).slice(0, 12),
+            grade: String(r.grade || '')
+          };
+        }).sort((a, b) => b.sales - a.sales || b.profit - a.profit).slice(0, 5);
       }
     }
   } catch (e) {}
@@ -2515,7 +2441,6 @@ function saveState() {
     localStorage.setItem(KEYS.muted, muted ? '1' : '0');
     localStorage.setItem(KEYS.sales, String(totalSales));
     localStorage.setItem(KEYS.lifetime, String(lifetimeProfit));
-    localStorage.setItem(KEYS.level, String(level));
     localStorage.setItem(KEYS.unlocks, JSON.stringify(unlocked));
     localStorage.setItem(KEYS.week, JSON.stringify(weekAcc));
     localStorage.setItem(KEYS.records, JSON.stringify(records));
@@ -2547,68 +2472,6 @@ function tierIndex() {
   return idx;
 }
 
-/* ===== 레벨업: 누적 순수익 목표 =====
-   Lv1→2 ₩15,000 · Lv2→3 ₩40,000 · Lv3→4 ₩80,000 · Lv4→5 ₩140,000
-   이후 레벨당 필요 금액 +₩70,000 × (Lv−3) 씩 증가 */
-function cumThreshold(lv) {
-  if (lv <= 1) return 0;
-  if (lv === 2) return 15000;
-  if (lv === 3) return 40000;
-  if (lv === 4) return 80000;
-  if (lv === 5) return 140000;
-  let t = 140000;
-  for (let l = 5; l < lv; l++) t += 70000 * (l - 3);
-  return t;
-}
-
-function levelForProfit(p) {
-  let lv = 1;
-  while (lv < MAX_LEVEL && p >= cumThreshold(lv + 1)) lv++;
-  return lv;
-}
-
-function totalProfit() {
-  return lifetimeProfit;
-}
-
-function levelProgress() {
-  const p = totalProfit();
-  const cur = cumThreshold(level);
-  const maxed = level >= MAX_LEVEL;
-  const next = maxed ? cur : cumThreshold(level + 1);
-  const remain = maxed ? 0 : Math.max(0, next - p);
-  const span = Math.max(1, next - cur);
-  const pct = maxed ? 100 : Math.max(0, Math.min(100, ((p - cur) / span) * 100));
-  const ready = !maxed && p >= next;
-  return { p: p, cur: cur, next: next, remain: remain, pct: ready ? 100 : pct, maxed: maxed, ready: ready };
-}
-
-function celebrateLevelUp() {
-  showToast(`🎉 LEVEL UP! Lv.${level} ${levelLabel(level)}`, 'good');
-  const fx = document.getElementById('fxLayer');
-  if (fx) {
-    const el = document.createElement('div');
-    el.className = 'lvup';
-    el.innerHTML = `<small>STAGE UP!</small><b>Lv.${level} ${levelLabel(level)}</b>`;
-    fx.appendChild(el);
-    setTimeout(() => el.remove(), 1700);
-  }
-  SFX.levelUp();
-}
-
-/* 스테이지형 수동 레벨업: 유저가 직접 눌러야만 승급 (자동 승급 없음) */
-function doLevelUp() {
-  if (level >= MAX_LEVEL) return false;
-  const lp = levelProgress();
-  if (!lp.ready) return false;
-  level += 1;
-  saveState();
-  celebrateLevelUp();
-  renderTop();
-  renderStaticMenus();
-  return true;
-}
-
 function setShopName(v, persist) {
   const clean = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 12);
   shopName = clean || DEFAULT_NAME;
@@ -2630,7 +2493,7 @@ function setShopName(v, persist) {
   const rs = document.getElementById('resShop');
   if (rs) rs.textContent = `🏮 ${shopName}`;
   const ri = document.getElementById('rbIntro');
-  if (ri) ri.textContent = `🏮 ${shopName} · DAY ${day} · Lv.${level} ${levelLabel(level)} · ${TIERS[tierIndex()].emoji} ${TIERS[tierIndex()].name}`;
+  if (ri) ri.textContent = `🏮 ${shopName} · DAY ${day} · ${TIERS[tierIndex()].emoji} ${TIERS[tierIndex()].name}`;
   document.title = shopName;
 }
 
@@ -2773,12 +2636,6 @@ const SFX = {
     playTone(659, 0.1, 'sine', 0.055, 0.11);
     playTone(523, 0.18, 'sine', 0.055, 0.22);
   },
-  levelUp() {     /* 레벨업: 따뜻한 상승 아르페지오 팡파레 */
-    [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => playTone(f, 0.17, 'sine', 0.062, i * 0.085));
-    playTone(1047, 0.55, 'triangle', 0.028, 0.52);
-    playTone(1319, 0.6, 'triangle', 0.028, 0.52);
-    playNoise(0.5, 0.018, 6500, 0.45, 0.7);
-  },
   buy() {         /* 상점 구매: 동전 짤랑! */
     playTone(1318, 0.05, 'square', 0.028);
     playTone(1760, 0.06, 'square', 0.028, 0.05);
@@ -2803,27 +2660,30 @@ function pressFx(btn) {
   setTimeout(() => btn.classList.remove('pressed'), 170);
 }
 
-/* ================= 레벨 / 난이도 곡선 ================= */
-function levelConfig(lv) {
+/* ================= DAY 난이도 곡선 (상한 없음 · DAY 8+ 최저 난이도 고정) ================= */
+function dayConfig(d) {
+  const dayN = Math.max(1, Math.floor(Number(d) || 1));
   const cfg = {
-    lv,
+    day: dayN,
     p2: 0.30, p3: 0, patMul: 1.0, comboUnit: 200,
+    spawnMs: Math.max(700, 1400 - (dayN - 1) * 100),
     weights: { tamago: 30, shrimp: 28, halibut: 24, salmon: 18, tuna: 0, eel: 0 }
   };
-  if (lv >= 2) {
+  if (dayN >= 2) {
     cfg.p2 = 0.48; cfg.patMul = 0.88; cfg.comboUnit = 250;
     cfg.weights = { tamago: 20, shrimp: 22, halibut: 20, salmon: 20, tuna: 12, eel: 6 };
   }
-  if (lv >= 3) {
+  if (dayN >= 3) {
     cfg.p2 = 0.62; cfg.p3 = 0.15; cfg.patMul = 0.80; cfg.comboUnit = 300;
     cfg.weights = { tamago: 14, shrimp: 16, halibut: 16, salmon: 20, tuna: 18, eel: 16 };
   }
-  if (lv >= 4) {
-    const k = lv - 3;
-    cfg.p3 = Math.min(0.35, 0.15 + 0.05 * k);
-    cfg.p2 = Math.min(0.85, 0.62 + 0.05 * k);
-    cfg.patMul = Math.max(0.55, 0.80 - 0.06 * k);
-    cfg.comboUnit = 300 + 80 * k;
+  if (dayN >= 4) {
+    /* DAY 8 이후 k=5 고정 → 인내심 -45% · 3개 주문 35% · 등장 간격 0.7초 · 콤보 ₩700 하한 */
+    const k = Math.min(dayN - 3, 5);
+    cfg.p3 = Math.max(0.15, Math.min(0.35, 0.15 + 0.05 * k));
+    cfg.p2 = Math.max(0.62, Math.min(0.85, 0.62 + 0.05 * k));
+    cfg.patMul = Math.min(0.80, Math.max(0.55, 0.80 - 0.06 * k));
+    cfg.comboUnit = Math.max(300, Math.min(700, 300 + 80 * k));
     cfg.weights = {
       tamago: Math.max(6, 14 - 2 * k),
       shrimp: Math.max(7, 16 - 2 * k),
@@ -2833,23 +2693,16 @@ function levelConfig(lv) {
       eel: Math.min(28, 16 + 4 * k)
     };
   }
+  cfg.patFloor = Math.max(8, Math.round(22 * cfg.patMul * 10) / 10);  /* 최소 인내심(초) 안전 하한 */
   return cfg;
 }
 
-function levelLabel(lv) {
-  if (lv === 1) return '입문';
-  if (lv === 2) return '견습';
-  if (lv === 3) return '숙련';
-  if (lv <= 5) return '베테랑';
-  return '장인';
-}
-
-function levelBrief(lv) {
-  const c = levelConfig(lv);
-  if (lv === 1) return '입문 · 2개 주문 30% · 인내심 22~28초 · 기본 초밥';
-  if (lv === 2) return '2개 주문 48% · 인내심 -12% · 참치·장어 입고!';
-  if (lv === 3) return '2개 주문 62% · 3개 주문 15% · 인내심 -20%';
-  return `2개 주문 ${Math.round(c.p2 * 100)}% · 3개 주문 ${Math.round(c.p3 * 100)}% · 인내심 -${Math.round((1 - c.patMul) * 100)}% · 고가 초밥↑ · 콤보↑`;
+function dayBrief(d) {
+  const dc = dayConfig(d);
+  if (dc.day === 1) return '2개 주문 30% · 인내심 22~28초 · 기본 초밥';
+  if (dc.day === 2) return '2개 주문 48% · 인내심 -12% · 참치·장어 입고!';
+  if (dc.day === 3) return '2개 주문 62% · 3개 주문 15% · 인내심 -20%';
+  return `2개 주문 ${Math.round(dc.p2 * 100)}% · 3개 주문 ${Math.round(dc.p3 * 100)}% · 인내심 -${Math.round((1 - dc.patMul) * 100)}% · 콤보 단위 ${fmt(dc.comboUnit)}`;
 }
 
 function pickWeighted(w) {
@@ -2861,9 +2714,9 @@ function pickWeighted(w) {
 }
 
 function makeOrder() {
-  const cfg = levelConfig(level);
+  const cfg = dayConfig(day);
   PREMIUM.forEach(p => {
-    if (unlocked[p.id] && level >= p.unlockLv) cfg.weights[p.id] = (cfg.weights[p.id] || 0) + 10;
+    if (unlocked[p.id] && day >= p.unlockDay) cfg.weights[p.id] = (cfg.weights[p.id] || 0) + 10;
   });
   const g = GUESTS[Math.floor(Math.random() * GUESTS.length)];
   let count = 1;
@@ -2888,20 +2741,20 @@ function makeOrder() {
   const extra = 8 * cfg.patMul;                          // 2·3개 주문 보너스
   let maxPat = base + (count - 1) * extra;
   maxPat *= (1 + CHAIR_ADD[upg.chair]);
-  maxPat = Math.round(maxPat * 10) / 10;
+  maxPat = Math.max(cfg.patFloor, Math.round(maxPat * 10) / 10);
   return { name: g.name, kind: g.kind, items: items, pat: maxPat, maxPat: maxPat, mood: 'enter' };
 }
 
 /* ================= 렌더 ================= */
 function updateShopDot() {
   const anyUpg = UPGRADES.some(u => upg[u.id] < 3 && bank >= u.costs[upg[u.id]]);
-  const anyPrem = PREMIUM.some(s => !unlocked[s.id] && level >= s.unlockLv && bank >= s.unlockCost);
+  const anyPrem = PREMIUM.some(s => !unlocked[s.id] && day >= s.unlockDay && bank >= s.unlockCost);
   document.getElementById('shopDot').classList.toggle('show', anyUpg || anyPrem);
 }
 
 function renderTop() {
   const ti = tierIndex();
-  document.getElementById('dayBadge').textContent = `Lv.${level} · DAY ${day}`;
+  document.getElementById('dayBadge').textContent = `DAY ${day}`;
   document.getElementById('tierChip').textContent = `${TIERS[ti].emoji} ${TIERS[ti].name}`;
   document.getElementById('moneyPill').textContent = fmt(playing ? dayProfit : bank);
   const cp = document.getElementById('comboPill');
@@ -2915,25 +2768,9 @@ function renderTop() {
   const tf = document.getElementById('timerFill');
   tf.style.width = pct + '%';
   tf.classList.toggle('low', timeLeft <= 12);
-  const lp = levelProgress();
-  const fill = document.getElementById('lvFill');
-  fill.style.width = lp.pct + '%';
-  fill.classList.toggle('ready', lp.ready);
-  const remain = document.getElementById('lvRemain');
-  const upBtn = document.getElementById('lvUpBtn');
-  if (lp.maxed) {
-    remain.textContent = `MAX Lv.${level} 🏆`;
-    remain.classList.remove('hidden');
-    upBtn.classList.add('hidden');
-  } else if (lp.ready) {
-    remain.classList.add('hidden');
-    upBtn.classList.remove('hidden');
-    upBtn.textContent = `Lv.${level + 1} 도전! ›`;
-  } else {
-    remain.textContent = `다음 Lv.${level + 1}까지 ${fmt(lp.remain)}`;
-    remain.classList.remove('hidden');
-    upBtn.classList.add('hidden');
-  }
+  const wf = document.getElementById('weekFill');
+  wf.style.width = Math.min(100, (weekAcc.days / 7) * 100) + '%';
+  document.getElementById('weekLabel').textContent = `${weekAcc.week}주차 · ${weekAcc.days}/7일`;
   updateShopDot();
 }
 
@@ -3060,7 +2897,7 @@ function priceRowsHtml() {
     const locked = !!s.premium && !unlocked[s.id];
     const sp = sellPrice(s), c = costOf(s), pf = sp - c;
     const st = s.premium
-      ? `<span class="row-state ${locked ? 'locked' : 'open'}">${locked ? `잠김 Lv.${s.unlockLv}` : '오픈'}</span>`
+      ? `<span class="row-state ${locked ? 'locked' : 'open'}">${locked ? `잠김 DAY ${s.unlockDay}` : '오픈'}</span>`
       : '';
     return `<div class="price-row${locked ? ' locked-row' : ''}${s.premium ? ' premium-row' : ''}">
       <div class="price-row-left"><img src="assets/${s.id}.webp" alt=""><span>${s.name}</span>${st}</div>
@@ -3099,15 +2936,14 @@ function renderStaticMenus() {
 
   const ti = tierIndex();
   document.getElementById('bestLine').textContent =
-    `누적 자금 ${fmt(bank)} · 누적 순수익 ${fmt(lifetimeProfit)} · 최고 일매출 ${fmt(best)}`;
-  document.getElementById('startLvBadge').textContent = `Lv.${level} ${levelLabel(level)} · DAY ${day}`;
+    `가게 자금 ${fmt(bank)} · 최고 일매출 ${fmt(best)}`;
+  document.getElementById('startLvBadge').textContent = `DAY ${day}`;
   document.getElementById('startTier').textContent = `${TIERS[ti].emoji} ${TIERS[ti].name}`;
-  document.getElementById('startLvLine').textContent = levelBrief(level);
+  document.getElementById('startLvLine').textContent = dayBrief(day);
   document.getElementById('startBtn').textContent = `🏮 오픈하기`;
   document.getElementById('startTitle').textContent = shopName;
-  const slp = levelProgress();
   const sll = document.getElementById('startLvProgress');
-  if (sll) sll.textContent = slp.maxed ? `MAX Lv.${level} 🏆` : `누적 순수익 ${fmt(lifetimeProfit)} · 다음 Lv.${level + 1}까지 ${fmt(slp.remain)}`;
+  if (sll) sll.textContent = `📅 ${weekAcc.week}주차 ${weekAcc.days}/7일 · 주간 매출 ${fmt(weekAcc.sales)}`;
   renderStartScreen();
 }
 
@@ -3116,7 +2952,7 @@ function hasSaveProgress() {
   try {
     if ((localStorage.getItem(KEYS.name) || '').trim()) return true;
   } catch (e) {}
-  if (bank > 0 || lifetimeProfit > 0 || totalSales > 0 || day > 1 || level > 1) return true;
+  if (bank > 0 || lifetimeProfit > 0 || totalSales > 0 || day > 1) return true;
   return Object.keys(upg).some(k => upg[k] > 0);
 }
 
@@ -3127,20 +2963,17 @@ function renderStartScreen() {
   document.getElementById('continueStart').classList.toggle('hidden', !cont);
   if (!cont) return;
   const ti = tierIndex();
-  document.getElementById('contLevel').textContent = `Lv.${level} · DAY ${day}`;
+  document.getElementById('contLevel').textContent = `DAY ${day}`;
   document.getElementById('contBank').textContent = fmt(bank);
   document.getElementById('contTier').textContent = `${TIERS[ti].emoji} ${TIERS[ti].name}`;
-  const lp = levelProgress();
-  const prog = document.getElementById('contProgress');
-  if (lp.maxed) prog.textContent = `MAX Lv.${level} 🏆 · 누적 순수익 ${fmt(lp.p)}`;
-  else if (lp.ready) prog.textContent = `🎉 Lv.${level + 1} ${levelLabel(level + 1)} 도전 가능! · 누적 순수익 ${fmt(lp.p)}`;
-  else prog.textContent = `다음 Lv.${level + 1}까지 ${fmt(lp.remain)} · 누적 순수익 ${fmt(lp.p)}`;
-  document.getElementById('contBtn').textContent = `▶ 이어하기 (Lv.${level} · DAY ${day})`;
+  document.getElementById('contProgress').textContent =
+    `📅 ${weekAcc.week}주차 ${weekAcc.days}/7일 진행 · 주간 매출 ${fmt(weekAcc.sales)}`;
+  document.getElementById('contBtn').textContent = `▶ 이어하기 (DAY ${day})`;
 }
 
 function renderShop() {
   const ti = tierIndex();
-  document.getElementById('shopWallet').textContent = `보유 자금 ${fmt(bank)} · ${TIERS[ti].emoji} ${TIERS[ti].name}`;
+  document.getElementById('shopWallet').textContent = `가게 자금 ${fmt(bank)} · ${TIERS[ti].emoji} ${TIERS[ti].name}`;
   const nt = TIERS[ti + 1];
   document.getElementById('shopTierLine').textContent = nt
     ? `${nt.emoji} ${nt.name}까지 ${fmt(Math.max(0, nt.min - totalSales))} 남음`
@@ -3175,19 +3008,19 @@ function renderShop() {
   }).join('');
 
   document.getElementById('premList').innerHTML = PREMIUM.map(s => {
-    const met = level >= s.unlockLv;
+    const met = day >= s.unlockDay;
     const own = !!unlocked[s.id];
     const cost = s.unlockCost;
     const can = met && !own && bank >= cost;
     let desc;
     if (own) desc = `판매가 ${fmt(sellPrice(s))} · 원가 ${fmt(costOf(s))}<br><b>주문 · 회 토핑에 등장 중!</b>`;
-    else if (!met) desc = `판매가 ${fmt(s.price)} · 원가 ${fmt(s.cost)}<br>Lv.${s.unlockLv} 달성 시 레벨 잠금 해제`;
+    else if (!met) desc = `판매가 ${fmt(s.price)} · 원가 ${fmt(s.cost)}<br>DAY ${s.unlockDay} 달성 시 잠금 해제`;
     else desc = `판매가 ${fmt(s.price)} · 원가 ${fmt(s.cost)}<br><b>${fmt(cost)} 해금하면 주문 · 토핑에 등장!</b>`;
     let btn;
     if (own) btn = `<button class="upg-buy prem-buy owned" disabled>✅ 메뉴 오픈!</button>`;
-    else if (!met) btn = `<button class="upg-buy prem-buy locked-btn" disabled>🔒 Lv.${s.unlockLv} 달성 시 잠금 해제</button>`;
+    else if (!met) btn = `<button class="upg-buy prem-buy locked-btn" disabled>🔒 DAY ${s.unlockDay} 달성 시 잠금 해제</button>`;
     else btn = `<button class="upg-buy prem-buy${can ? ' ready' : ''}" data-prem="${s.id}">${fmt(cost)}<small>해금</small></button>`;
-    const badge = own ? '오픈' : `Lv.${s.unlockLv} 해금`;
+    const badge = own ? '오픈' : `DAY ${s.unlockDay} 해금`;
     return `<div class="upg-card prem-card ${own ? 'maxed owned-card' : (met ? 'unlockable' : 'locked')}">
       <div class="upg-main">
         <img class="upg-ico" src="assets/${s.id}.webp" alt="">
@@ -3204,32 +3037,33 @@ function renderShop() {
 }
 
 function renderRulebook() {
-  const c = levelConfig(level);
+  const c = dayConfig(day);
   document.getElementById('rbSub').textContent = `${shopName}의 모든 규칙·혜택 총정리`;
-  document.getElementById('rbIntro').textContent = `🏮 ${shopName} · DAY ${day} · Lv.${level} ${levelLabel(level)} · ${TIERS[tierIndex()].emoji} ${TIERS[tierIndex()].name}`;
+  document.getElementById('rbIntro').textContent = `🏮 ${shopName} · DAY ${day} · ${TIERS[tierIndex()].emoji} ${TIERS[tierIndex()].name}`;
   document.getElementById('rbCook').textContent = `${(COOK_MS[upg.cooker] / 1000).toFixed(1)}초`;
   const riceLadder = document.getElementById('rbRiceLadder');
   if (riceLadder) riceLadder.innerHTML = `🍚 밥통 용량: ${MAX_RICE.map((m, i) => `Lv.${i} ${m}공기`).join(' → ')}<br>취사 시간: ${COOK_MS.map(ms => (ms / 1000).toFixed(1) + '초').join(' → ')}`;
   document.getElementById('rbCookAdd').textContent = `+${COOK_ADD[upg.cooker]}공기`;
   document.getElementById('rbMaxRice').textContent = `${MAX_RICE[upg.cooker]}공기`;
-  document.getElementById('rbLvNum').textContent = String(level);
+  document.getElementById('rbDayNum').textContent = String(day);
   document.getElementById('rbCombo').textContent = `(콤보−2) × ${fmt(c.comboUnit)}`;
   document.getElementById('rbTip').textContent = `+${fmt(TIP_ADD[upg.wasabi])}`;
   document.getElementById('rbPriceTable').innerHTML = priceRowsHtml();
 
-  const lvLines = [];
-  for (let lv = 1; lv <= 7; lv++) {
-    const lc = levelConfig(lv);
-    const patTxt = lv === 1 ? '인내심 기본 22~28초' : `인내심 -${Math.round((1 - lc.patMul) * 100)}%`;
-    const p3Txt = lc.p3 > 0 ? ` · 3개 주문 ${Math.round(lc.p3 * 100)}%` : '';
-    const menuTxt = lv === 1 ? '계란·새우·광어·연어 위주' : (lv === 2 ? '참치·장어 입고' : '참치·장어 비중↑');
-    const thTxt = lv === 1 ? '기본' : `누적 순수익 ${fmt(cumThreshold(lv))} 달성`;
-    lvLines.push(`<li><b>Lv.${lv} ${levelLabel(lv)}</b> (${thTxt}) — 2개 주문 ${Math.round(lc.p2 * 100)}%${p3Txt} · ${patTxt} · 콤보 단위 ${fmt(lc.comboUnit)} · ${menuTxt}</li>`);
+  const dayLines = [];
+  for (let d = 1; d <= 7; d++) {
+    const dc = dayConfig(d);
+    const patTxt = d === 1 ? '인내심 22~28초' : `인내심 -${Math.round((1 - dc.patMul) * 100)}%`;
+    const p3Txt = dc.p3 > 0 ? ` · 3개 주문 ${Math.round(dc.p3 * 100)}%` : '';
+    const menuTxt = d === 1 ? '계란·새우·광어·연어 위주' : (d === 2 ? '참치·장어 입고' : '참치·장어 비중↑');
+    const prem = PREMIUM.find(s => s.unlockDay === d);
+    const premTxt = prem ? ` · ✨ ${prem.name} 해금` : '';
+    dayLines.push(`<li><b>DAY ${d}</b> — 2개 주문 ${Math.round(dc.p2 * 100)}%${p3Txt} · ${patTxt} · 등장 간격 ${(dc.spawnMs / 1000).toFixed(1)}초 · 콤보 단위 ${fmt(dc.comboUnit)} · ${menuTxt}${premTxt}</li>`);
   }
-  const lc8 = levelConfig(8);
-  lvLines.push(`<li><b>Lv.8+ 장인</b> (누적 순수익 ${fmt(cumThreshold(8))} 달성) — 2개 주문 ${Math.round(lc8.p2 * 100)}% · 3개 주문 ${Math.round(lc8.p3 * 100)}% · 인내심 최대 -${Math.round((1 - lc8.patMul) * 100)}% 유지 · 콤보 단위 ${fmt(lc8.comboUnit)}</li>`);
-  lvLines.push(`<li>📈 <b>레벨업 공식</b>: 영업을 마칠 때마다가 아니라 <b>누적 순수익</b> 목표를 달성하면 <b>직접 눌러 다음 레벨로 승급</b>! Lv.1→2 ₩15,000 · Lv.2→3 ₩40,000 · Lv.3→4 ₩80,000 · Lv.4→5 ₩140,000 · 이후 레벨당 필요 금액 <b>+₩70,000 × (Lv−3)</b>씩 증가 (예: Lv.5→6 ₩140,000, Lv.6→7 ₩210,000)</li>`);
-  document.getElementById('rbLevelList').innerHTML = lvLines.join('');
+  const dcF = dayConfig(999);
+  dayLines.push(`<li><b>DAY 8+ (상한 없음)</b> — 2개 주문 ${Math.round(dcF.p2 * 100)}% · 3개 주문 ${Math.round(dcF.p3 * 100)}% · 인내심 -${Math.round((1 - dcF.patMul) * 100)}% · 등장 간격 ${(dcF.spawnMs / 1000).toFixed(1)}초 · 콤보 단위 ${fmt(dcF.comboUnit)}으로 고정. DAY 100 · 365도 계속! 🍣</li>`);
+  dayLines.push(`<li>📅 <b>DAY 진행</b>: 영업을 마치면 <b>버튼 하나로 다음 DAY</b>로 넘어가요.  7일을 채우면 주간 결산이 명예의 전당 TOP 5에 기록돼요.</li>`);
+  document.getElementById('rbLevelList').innerHTML = dayLines.join('');
 
   document.getElementById('rbUpgList').innerHTML = UPGRADES.map(u => {
     const steps = [0, 1, 2, 3].map(l => (l === 0 ? `기본: ${u.cur(0)}` : `Lv.${l}: ${u.cur(l)}`)).join(' → ');
@@ -3238,14 +3072,14 @@ function renderRulebook() {
   }).join('');
   document.getElementById('rbPremList').innerHTML = PREMIUM.map(s => {
     const own = !!unlocked[s.id];
-    const st = own ? '오픈' : `잠김 Lv.${s.unlockLv}`;
-    return `<li><b>${s.name}</b> <span class="rb-prem-state ${own ? 'open' : 'locked'}">${st}</span><br>Lv.${s.unlockLv} 달성 + 해금비 ${fmt(s.unlockCost)} · 판매가 ${fmt(sellPrice(s))} · 원가 ${fmt(costOf(s))}</li>`;
+    const st = own ? '오픈' : `잠김 DAY ${s.unlockDay}`;
+    return `<li><b>${s.name}</b> <span class="rb-prem-state ${own ? 'open' : 'locked'}">${st}</span><br>DAY ${s.unlockDay} 달성 + 해금비 ${fmt(s.unlockCost)} · 판매가 ${fmt(sellPrice(s))} · 원가 ${fmt(costOf(s))}</li>`;
   }).join('');
 }
 
 /* ================= 모달 ================= */
 function openModal(id) {
-  ['shop', 'book', 'name', 'pause', 'stage', 'guide', 'hall'].forEach(m => {
+  ['shop', 'book', 'name', 'pause', 'guide', 'hall'].forEach(m => {
     if (m !== id) document.getElementById(m + 'Overlay').classList.add('hidden');
   });
   modal = id;
@@ -3511,7 +3345,7 @@ function serveMatch(idx, itemIdx) {
   const price = sellPrice(s);
   const cost = costOf(s);
   const tip = (it.wasabi && upg.wasabi > 0) ? TIP_ADD[upg.wasabi] : 0;
-  const cfg = levelConfig(level);
+  const cfg = dayConfig(day);
   const comboUsed = combo;
   const comboBonus = comboUsed >= 3 ? (comboUsed - 2) * cfg.comboUnit : 0;
   const profit = price - cost + tip + comboBonus;
@@ -3551,7 +3385,7 @@ function serveMatch(idx, itemIdx) {
           renderGuests();
           setTimeout(() => {
             if (slots[idx] === null && playing && !closing) { slots[idx] = makeOrder(); renderGuests(); }
-          }, 1400);
+          }, cfg.spawnMs);
         }
       }, 650);
     } else {
@@ -3667,7 +3501,6 @@ function startDay() {
   closing = false;
   modal = null;
   guideReturn = null;
-  dayStartLevel = level;
   dayStartTier = tierIndex();
   timeLeft = ROUND_SEC;
   dayProfit = 0;
@@ -3686,7 +3519,7 @@ function startDay() {
   cookTimer = null;
   slots = [makeOrder(), makeOrder()];
   document.getElementById('cookerBtn').classList.remove('cooking', 'bounce');
-  ['startOverlay', 'resultOverlay', 'shopOverlay', 'pauseOverlay', 'bookOverlay', 'nameOverlay', 'stageOverlay', 'guideOverlay', 'hallOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  ['startOverlay', 'resultOverlay', 'shopOverlay', 'pauseOverlay', 'bookOverlay', 'nameOverlay', 'guideOverlay', 'hallOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
   renderStaticMenus();
   renderTop();
   renderGuests();
@@ -3720,7 +3553,8 @@ function endDay() {
     const wti = tierIndex();
     const rec = {
       week: weekAcc.week,
-      level: level,
+      dayFrom: finishedDay - 6,
+      dayTo: finishedDay,
       sales: weekAcc.sales,
       profit: weekAcc.profit,
       shop: shopName,
@@ -3731,15 +3565,12 @@ function endDay() {
     const ridx = records.indexOf(rec);
     const rank = ridx >= 0 ? ridx + 1 : 0;
     records = records.slice(0, 5);
-    weekDone = { week: rec.week, rank: rank, sales: rec.sales, profit: rec.profit, level: rec.level };
+    weekDone = { week: rec.week, rank: rank, sales: rec.sales, profit: rec.profit, dayFrom: rec.dayFrom, dayTo: rec.dayTo };
     weekAcc = { week: rec.week + 1, days: 0, sales: 0, profit: 0 };
   }
-  day += 1;
+  day += 1;   /* DAY는 상한 없이 무한 진행 */
   saveState();
   const ti = tierIndex();
-  const lp = levelProgress();
-  const ready = lp.ready;
-  const stageN = level + 1;
 
   document.getElementById('resProfit').textContent = fmt(dayProfit);
   document.getElementById('resServed').textContent = `${servedCount}점`;
@@ -3748,8 +3579,7 @@ function endDay() {
   document.getElementById('resShop').textContent = `🏮 ${shopName}`;
   document.getElementById('resultTitle').textContent = `DAY ${finishedDay} 마감!`;
   let sub;
-  if (ready) sub = `🎉 Lv.${stageN} ${levelLabel(stageN)} 오픈 가능!`;
-  else if (ti > beforeTier) sub = `🎉 가게 등급 업! ${TIERS[ti].emoji} ${TIERS[ti].name}`;
+  if (ti > beforeTier) sub = `🎉 가게 등급 업! ${TIERS[ti].emoji} ${TIERS[ti].name}`;
   else if (dayProfit >= 25000) sub = '오마카세 대박! 미슐랭이 멀지 않았어요 ⭐';
   else if (dayProfit >= 12000) sub = '오늘도 알찬 영업! 내일은 더 바빠져요';
   else sub = '차근차근! 상점 스텝업으로 장비를 키워 봐요';
@@ -3760,40 +3590,24 @@ function endDay() {
     const rankTxt = weekDone.rank > 0
       ? `역대 주간 ${weekDone.rank}위 등극! 🏆`
       : '아쉽게 TOP 5 밖이에요';
-    wb.innerHTML = `🎊 ${weekDone.week}주차 주간 결산 완료! · ${rankTxt}<small>주간 매출 ${fmt(weekDone.sales)} · 순수익 ${fmt(weekDone.profit)} · Lv.${weekDone.level}</small>`;
+    wb.innerHTML = `🎊 ${weekDone.week}주차 주간 결산 완료! · ${rankTxt}<small>주간 매출 ${fmt(weekDone.sales)} · 순수익 ${fmt(weekDone.profit)} · DAY ${weekDone.dayFrom}–${weekDone.dayTo}</small>`;
     wb.classList.add('show');
   } else {
     wb.classList.remove('show');
   }
 
-  let nextLine;
-  if (lp.maxed) {
-    nextLine = `최고 레벨 <b>MAX Lv.${MAX_LEVEL}</b> 달성! 🏆 · 누적 순수익 ${fmt(lp.p)}`;
-  } else if (ready) {
-    nextLine = `🎉 <b>Lv.${stageN} ${levelLabel(stageN)}</b> 도전 목표 달성! · 누적 순수익 ${fmt(lp.p)}`;
-  } else {
-    nextLine = `다음 <b>Lv.${stageN} ${levelLabel(stageN)}</b>까지 <b>${fmt(lp.remain)}</b> 남음 · 누적 순수익 ${fmt(lp.p)}`;
-  }
+  const nextPrem = PREMIUM.find(s => s.unlockDay === day && !unlocked[s.id]);
+  let nextLine = `내일은 <b>DAY ${day}</b> — ${dayBrief(day)}`;
+  if (nextPrem) nextLine += `<br>✨ <b>DAY ${day} 달성 시 ${nextPrem.name} 해금!</b>`;
+  const weekLine = weekDone
+    ? `🏆 DAY ${weekDone.dayFrom}–${weekDone.dayTo} 주간 결산 완료! 다음은 ${weekAcc.week}주차`
+    : `📅 이번 주 ${weekAcc.days}/7일 진행 · 주간 매출 ${fmt(weekAcc.sales)}`;
   document.getElementById('resNext').innerHTML =
-    nextLine + `<br>지금 난이도: ${levelBrief(level)}<br>` +
+    nextLine + `<br>${weekLine}<br>` +
     `가게 등급: ${TIERS[ti].emoji} ${TIERS[ti].name} · ${shopName}`;
 
-  const stageBox = document.getElementById('resStageOpen');
-  stageBox.classList.toggle('show', ready);
-  if (ready) {
-    stageBox.innerHTML = `🎉 <b>Lv.${stageN} 오픈 가능!</b><br>아래 <b>다음 레벨(Lv.${stageN}) 시작</b> 버튼을 직접 눌러야 승급돼요.<br>다음 난이도: ${levelBrief(stageN)}`;
-  }
-  const nextLvBtn = document.getElementById('nextLvBtn');
-  const nextDayBtn = document.getElementById('nextDayBtn');
-  const sameLvBtn = document.getElementById('sameLvBtn');
-  nextLvBtn.style.display = ready ? '' : 'none';
-  nextLvBtn.textContent = `🚀 다음 레벨(Lv.${stageN}) 시작`;
-  nextDayBtn.style.display = ready ? 'none' : '';
-  nextDayBtn.textContent = '다음 날 영업 시작';
-  sameLvBtn.style.display = ready ? '' : 'none';
-  sameLvBtn.textContent = `현재 레벨(Lv.${level})로 더 영업`;
-
-  document.getElementById('resLvFill').style.width = lp.pct + '%';
+  document.getElementById('resWeekFill').style.width = (weekDone ? 100 : Math.min(100, (weekAcc.days / 7) * 100)) + '%';
+  document.getElementById('nextDayBtn').textContent = `▶ 다음 날 영업 시작 (DAY ${day})`;
   document.getElementById('resultOverlay').classList.remove('hidden');
   SFX.end();
   renderTop();
@@ -3826,8 +3640,8 @@ function buyUpgrade(id) {
 function buyUnlock(id) {
   const s = SUSHI_MAP[id];
   if (!s || !s.premium || unlocked[id]) return;
-  if (level < s.unlockLv) {
-    showToast(`Lv.${s.unlockLv} 달성 시 잠금 해제!`, 'bad');
+  if (day < s.unlockDay) {
+    showToast(`DAY ${s.unlockDay} 달성 시 잠금 해제!`, 'bad');
     return;
   }
   if (bank < s.unlockCost) {
@@ -3860,7 +3674,7 @@ function renderHall() {
       return `<div class="hall-row${i === 0 ? ' top1' : ''}">
         <span class="hall-rank">${medal}</span>
         <div class="hall-info">
-          <div class="hall-name">${r.shop} <small>Lv.${r.level} · ${r.week}주차</small></div>
+          <div class="hall-name">${r.shop} <small>${r.week}주차 · DAY ${r.dayFrom}–${r.dayTo}</small></div>
           <div class="hall-grade">${r.grade}</div>
         </div>
         <div class="hall-scores">
@@ -3889,7 +3703,7 @@ async function copyHallRecord() {
     return;
   }
   const t = records[0];
-  const text = `🍣 하루 오마카세 ${t.shop} · Lv.${t.level} / 최고 주간 매출 ${fmt(t.sales)} 달성! (순수익 ${fmt(t.profit)})`;
+  const text = `🍣 하루 오마카세 ${t.shop} · DAY ${t.dayFrom}–${t.dayTo} / 최고 주간 매출 ${fmt(t.sales)} 달성! (순수익 ${fmt(t.profit)})`;
   let ok = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4003,34 +3817,6 @@ bindClick(document.getElementById('contNameBtn'), () => { if (!playing) openName
 bindClick(document.getElementById('hallBtn'), () => { openHall(); });
 
 bindClick(document.getElementById('nextDayBtn'), () => startDay());
-bindClick(document.getElementById('sameLvBtn'), () => startDay());
-bindClick(document.getElementById('nextLvBtn'), () => {
-  if (doLevelUp()) startDay();
-});
-
-/* 상단 Lv.N 도전! 버튼 → 스테이지 승급 확인 */
-bindClick(document.getElementById('lvUpBtn'), () => {
-  if (!playing) return;
-  const lp = levelProgress();
-  if (!lp.ready) return;
-  const n = level + 1;
-  document.getElementById('stageTitle').textContent = `🎉 Lv.${n} 도전!`;
-  document.getElementById('stageSub').textContent = `누적 순수익 목표를 달성했어요. 지금 Lv.${n} ${levelLabel(n)}로 승급하면 난이도가 올라가요!`;
-  document.getElementById('stageBrief').innerHTML = `<b>Lv.${n} ${levelLabel(n)}</b> 난이도: ${levelBrief(n)}<br>지금 승급하면 새 레벨로 이번 영업을 다시 시작해요.`;
-  document.getElementById('stageGoBtn').textContent = `🚀 Lv.${n} 도전 시작`;
-  openModal('stage');
-});
-document.getElementById('stageGoBtn').addEventListener('click', () => {
-  pressFx(document.getElementById('stageGoBtn'));
-  document.getElementById('stageOverlay').classList.add('hidden');
-  modal = null; paused = false;
-  if (doLevelUp()) startDay();
-  else { document.getElementById('startOverlay').classList.remove('hidden'); }
-});
-document.getElementById('stageStayBtn').addEventListener('click', () => {
-  pressFx(document.getElementById('stageStayBtn'));
-  closeModal('stage');
-});
 
 /* 영업 전 3초 설명서 */
 bindClick(document.getElementById('guideStartBtn'), () => {
